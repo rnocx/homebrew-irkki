@@ -1,0 +1,28 @@
+name: Test Homebrew packages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - name: Install and test each terminal variant
+        run: |
+          for name in irkki irkki-noweb; do
+            brew install --build-from-source "rnocx/irkki/$name"
+            brew test "rnocx/irkki/$name"
+            brew uninstall "rnocx/irkki/$name"
+          done
+      - name: Install and verify each desktop app
+        run: |
+          for name in irkki-desktop irkki-desktop-otr; do
+            brew install --cask "rnocx/irkki/$name"
+            test -x /Applications/Irkki.app/Contents/MacOS/irkki-bin
+            brew uninstall --cask "rnocx/irkki/$name"
+          done

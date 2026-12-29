@@ -1,0 +1,31 @@
+name: Update Irkki packages
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-irkki
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the latest published Irkki release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update.py
+      - name: Publish new package versions
+        run: |
+          git add -- Formula Casks
+          if git diff --cached --quiet; then exit 0; fi
+          for package in Formula/*.rb Casks/*.rb; do ruby -c "$package"; done
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update Irkki packages to the latest release"
+          git push origin HEAD:main
