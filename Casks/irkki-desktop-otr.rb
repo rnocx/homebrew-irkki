@@ -1,6 +1,6 @@
 cask "irkki-desktop-otr" do
-  version "0.4.0"
-  sha256 "e009e1756d79a16251868ff02fc87fb787b1bdb4c735fc56e3242fa9aacd1385"
+  version "0.4.1"
+  sha256 "bdb2d870a7c2e54fc999e3ebf8966bb0bb71ee4780fd00bc8fea405afa64b83c"
 
   url "https://github.com/rnocx/irkki/releases/download/v#{version}/irkki-desktop-otr_#{version}_macos-universal.dmg"
   name "Irkki Desktop OTR"

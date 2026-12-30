@@ -1,8 +1,8 @@
 class Irkki < Formula
   desc "Terminal IRC client with an optional web interface"
   homepage "https://rnocx.github.io/irkki/"
-  url "https://github.com/rnocx/irkki/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "f4d24337ced74fadd9ac506f60ae1bb5628419b235dd56ed6ce969d2b503ff07"
+  url "https://github.com/rnocx/irkki/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "82c9e47e7770df2e2875d3fc4732857577ea78945e52286203f8385da4366cc5"
   license "MIT"
 
   depends_on "go" => :build
