@@ -21,19 +21,20 @@ Both formulae install the `irkki` command. Uninstall the current variant before 
 
 ## Desktop on macOS 26 Tahoe or later
 
-Choose one universal app for Intel and Apple silicon. The standard desktop client installs with
+The app is universal, for Intel and Apple silicon.
 
 ```sh
 brew install --cask rnocx/irkki/irkki-desktop
 ```
 
-For OTR and Signal support, use
+Releases after 0.5.0 include OTR in this one app. For OTR with 0.5.0, install `irkki-desktop-otr` instead. From the next release that cask installs the same app and is marked deprecated, so you can switch whenever you like:
 
 ```sh
-brew install --cask rnocx/irkki/irkki-desktop-otr
+brew uninstall --cask irkki-desktop-otr
+brew install --cask rnocx/irkki/irkki-desktop
 ```
 
-Both casks install `Irkki.app`. They can coexist with a terminal formula. The apps are ad hoc signed and macOS may ask you to approve the first launch.
+The app can be installed next to a terminal formula. It is ad hoc signed, so macOS may ask you to approve the first launch.
 
 ## Updates
 
