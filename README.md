@@ -44,4 +44,4 @@ brew upgrade rnocx/irkki/irkki
 
 Substitute the installed formula name or use `brew upgrade --cask rnocx/irkki/irkki-desktop` for the desktop app.
 
-The [update workflow](https://github.com/rnocx/homebrew-irkki/actions/workflows/update.yml) checks the latest stable [GitHub release](https://github.com/rnocx/irkki/releases) twice an hour. It also supports manual runs from the Actions tab. It uses GitHub's SHA-256 digests for the disk images and calculates the checksum of the tagged source archive. It never downgrades a package or replaces a checksum for the same version.
+The [update workflow](https://github.com/rnocx/homebrew-irkki/actions/workflows/update.yml) checks the latest stable [GitHub release](https://github.com/rnocx/irkki/releases). It is scheduled twice an hour, though GitHub often delays scheduled runs by hours. It also supports manual runs from the Actions tab. It uses GitHub's SHA-256 digests for the disk images and calculates the checksum of the tagged source archive. It never downgrades a package or replaces a checksum for the same version.

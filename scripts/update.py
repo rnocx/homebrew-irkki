@@ -32,6 +32,9 @@ def update(path, version, digest):
     text, count = re.subn(r'  sha256 "[0-9a-f]{64}"', f'  sha256 "{digest}"', text)
     if count != 1:
         raise ValueError(f"Missing or ambiguous checksum in {path}")
+    # Irkki moved from MIT to GPL-3.0 after 0.5.0.
+    if path.parent.name == "Formula" and numeric(version) > (0, 5, 0):
+        text = text.replace('license "MIT"', 'license "GPL-3.0-only"')
     path.write_text(text)
     print(f"{path.name} {old} -> {version}")
 
