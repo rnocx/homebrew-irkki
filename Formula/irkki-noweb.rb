@@ -1,9 +1,9 @@
 class IrkkiNoweb < Formula
   desc "Terminal IRC client without browser access"
   homepage "https://rnocx.github.io/irkki/"
-  url "https://github.com/rnocx/irkki/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "1cc3a7bb95d5bc01f401bce03951701730c71440178d402b3d1b529350c8d3bc"
-  license "MIT"
+  url "https://github.com/rnocx/irkki/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "7c9bf9b6d51f47978f2aaa6eeb44a845ef21a374b17660e299a51be48f38ccec"
+  license "GPL-3.0-only"
 
   depends_on "go" => :build
 

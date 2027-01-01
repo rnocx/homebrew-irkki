@@ -1,6 +1,6 @@
 cask "irkki-desktop" do
-  version "0.5.0"
-  sha256 "f5f49520065780789f964d4b428e21785377dc80707d846cb501ca2430aec80f"
+  version "0.6.0"
+  sha256 "3326a9136000b1abc9f21a279cecff30076d413d626390902337586b9e477982"
 
   url "https://github.com/rnocx/irkki/releases/download/v#{version}/irkki-desktop_#{version}_macos-universal.dmg"
   name "Irkki Desktop"
